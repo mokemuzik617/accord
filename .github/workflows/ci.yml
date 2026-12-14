@@ -1,0 +1,14 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Schema is valid JSON
+        run: node -e "for (const f of require('fs').readdirSync('spec/schema')) JSON.parse(require('fs').readFileSync('spec/schema/' + f, 'utf8'))"
